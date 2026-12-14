@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6" stop-opacity=".22"/><stop offset=".55" stop-color="#1453B8" stop-opacity=".10"/><stop offset="1" stop-color="#18CE16" stop-opacity=".24"/></linearGradient>
+<pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#14B8A6" fill-opacity=".28"/></pattern></defs>
+<rect width="1200" height="220" fill="url(#g)"/>
+<rect x="622" y="18" width="220" height="132" fill="url(#d)"/>
+<circle cx="1106" cy="62" r="132" fill="#14B8A6" fill-opacity=".28"/>
+<circle cx="960" cy="187" r="83" fill="#1453B8" fill-opacity=".30"/>
+<circle cx="1030" cy="136" r="27" fill="#FFC83D" fill-opacity=".85"/>
+<path d="M0 167 C 200 127, 380 207, 600 167 S 1000 127, 1200 177 L1200 220 L0 220 Z" fill="#18CE16" fill-opacity=".14"/>
+<circle cx="521" cy="53" r="22" fill="none" stroke="#1453B8" stroke-width="6" stroke-opacity=".55"/>
+<path d="M599 137h18M608 128v18" stroke="#14B8A6" stroke-width="5" stroke-linecap="round" stroke-opacity=".6"/>
+<path d="M986 91h18M995 82v18" stroke="#14B8A6" stroke-width="5" stroke-linecap="round" stroke-opacity=".6"/>
+<path d="M667 37h18M676 28v18" stroke="#14B8A6" stroke-width="5" stroke-linecap="round" stroke-opacity=".6"/>
+<path d="M865 62 L885 98 L845 98 Z" fill="#18CE16" fill-opacity=".45" transform="rotate(-2 865 84)"/>
+<path d="M1127 144c3 13 6 16 18 18c-12 2-15 5-18 18c-3-13-6-16-18-18c12-2 15-5 18-18z" fill="#FFC83D"/>
+</svg>

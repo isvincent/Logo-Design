@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "mode": "teacher",
+    "version": 1,
+    "created_at": "2026-12-14",
+    "target_model": ["Gemini"],
+    "author": null
+  },
+  "brand_strategy": {
+    "brand_name": "閱讀樂讀",
+    "theme_core": "快樂閱讀",
+    "competency_keywords": ["閱讀興趣", "想像力", "自主學習"],
+    "vision": "讓閱讀成為高中生每天都想做的快樂小事",
+    "personality": {"traits": ["活潑青春"], "energy": "活潑", "locality": "國際化"},
+    "target_audience": {"group": "高中學生", "age_range": "15–18 歲", "tech_familiarity": "高"},
+    "core_values": ["樂趣", "探索", "成長"]
+  },
+  "design_core": {
+    "symbols": [
+      {"element": "翻開的書", "meaning": "知識之門"},
+      {"element": "從書頁飛出的彩色紙飛機", "meaning": "想像力起飛"},
+      {"element": "書頁弧線排成的微笑", "meaning": "快樂閱讀"}
+    ],
+    "emotional_atmosphere": ["青春", "愉快", "活力"],
+    "style_metaphor": "像下課鐘響後翻開一本喜歡的書那樣輕快"
+  },
+  "visual_style": {
+    "logo_type": "Combination Mark",
+    "styles": ["輕 3D 立體", "圓潤造型"]
+  },
+  "color_system": {
+    "scheme": "多彩青春系",
+    "saturation": "高飽和",
+    "primary": {"name": "陽光黃", "hex": "#FFC83D"},
+    "secondary": [
+      {"name": "天空藍", "hex": "#3FA9F5"},
+      {"name": "珊瑚橘", "hex": "#FF7B54"}
+    ],
+    "color_emotion": "陽光黃帶出快樂與活力，天空藍代表知識與想像的開闊，珊瑚橘增添青春溫度",
+    "avoid_colors": [],
+    "gradient": "避免複雜漸層",
+    "monochrome_version": false
+  },
+  "typography": {
+    "include_text": true,
+    "text_content": "閱讀樂讀",
+    "font_style": "手寫風",
+    "letter_spacing": "標準",
+    "hidden_letterform": {"enabled": false, "letters": null, "method": null}
+  },
+  "composition": {
+    "layout": "對稱中心構圖（圖示在上、文字在下）",
+    "negative_space": false,
+    "symmetry": "左右對稱",
+    "detachable_icon": false
+  },
+  "technical_specs": {
+    "aspect_ratio": "1:1",
+    "background": "透明背景",
+    "dark_background_variant": false,
+    "favicon_ready": false,
+    "applications": ["簡報", "網站"],
+    "quality": ["高解析度", "乾淨邊緣", "柔和立體陰影"]
+  },
+  "style_control_terms": ["modern brand mark", "soft 3D logo", "rounded playful shapes", "crisp edges", "centered composition", "professional branding identity", "high resolution"],
+  "negative_prompt": ["photorealistic", "heavy realistic 3D render", "complex gradients", "tiny details", "watermark", "mockup background", "cluttered composition", "garbled or misspelled Chinese characters"],
+  "output_requests": {
+    "variations": 3,
+    "design_rationale": {"required": true, "length": "80–120字", "focus": "符號意涵與閱讀推廣的教育連結"}
+  },
+  "learning_reflection": null,
+  "revision_notes": [],
+  "prompt": {
+    "gemini_zh": "設計一款「閱讀樂讀」的 Logo。\n‧品牌定位：高中圖書館閱讀推廣，服務 15–18 歲高中學生，核心精神是「快樂閱讀」，素養關鍵詞為閱讀興趣、想像力、自主學習；性格活潑青春、國際通用。\n‧風格設定：結合標（圖示＋文字），輕 3D 立體風格，造型圓潤、柔和陰影，不要寫實。\n‧圖像元素：一本翻開的書（知識之門），書頁上方飛出幾架彩色紙飛機（想像力起飛），書頁的弧線排成一個微笑（快樂閱讀）。\n‧構圖：對稱中心構圖，圖示在上、文字在下，畫面簡潔不擁擠。\n‧色彩：繽紛多彩、高飽和；陽光黃 #FFC83D 為主色，天空藍 #3FA9F5、珊瑚橘 #FF7B54 為輔色；避免複雜漸層。\n‧字體：文字為「閱讀樂讀」四個繁體中文字，手寫風格、字距標準，使用天空藍以確保清楚易讀，字形必須正確。\n‧技術需求：高解析度、乾淨邊緣、透明背景、1:1 比例，適用於簡報與網站。\n‧請產生 3 個版本，並附 80–120 字設計理念說明，解釋符號意涵與閱讀推廣的教育連結。",
+    "gemini_en": "Design a combination-mark logo for \"閱讀樂讀\" (\"Happy Reading\"), a high school library reading-promotion campaign for students aged 15–18. Core idea: reading is joyful; keywords: reading interest, imagination, self-directed learning. Personality: lively, youthful, internationally readable. Style: soft, light 3D with rounded playful shapes and gentle shadows, not photorealistic. Icon: an open book (a gateway to knowledge) with a few colorful paper airplanes flying out of its pages (imagination taking off), and the curves of the pages forming a smile (joyful reading). Centered symmetric composition, icon above and text below, clean and uncluttered. Colors: vibrant, high saturation; sunshine yellow #FFC83D primary, sky blue #3FA9F5 and coral orange #FF7B54 accents; no complex gradients. Text: exactly the four Traditional Chinese characters \"閱讀樂讀\" in a friendly handwritten style with standard letter spacing, colored sky blue for legibility; characters must be correct. Modern brand mark, professional branding identity, crisp edges, high resolution, transparent background, 1:1 aspect ratio, for slides and websites. Generate 3 variations with an 80–120 character design rationale. Avoid: photorealism, heavy realistic 3D render, complex gradients, tiny details, watermarks, mockup backgrounds, cluttered composition, garbled Chinese characters.",
+    "sora_en": null
+  }
+}

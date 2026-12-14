@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="system" data-font="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Logo 提示詞 JSON 編輯器</title>
+  <meta name="description" content="視覺化編輯 AIGC Logo 設計提示詞 JSON：上傳、下拉選單或自行輸入、即時預覽並儲存。">
+  <meta name="theme-color" content="#E0246C" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1A21" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Logo JSON">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ===== 頂部工具列 ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="icons/icon.svg" alt="" width="40" height="40">
+        <div class="brand-text">
+          <h1 data-i18n="appTitle">Logo 提示詞 JSON 編輯器</h1>
+          <p class="sub"><span data-i18n="appSub">AIGC 視覺設計應用</span> · <span class="file-chip" id="fileName">sample.json</span> <span class="save-state" id="saveState"></span></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnUpload" type="button"><span class="ico" aria-hidden="true">📂</span><span class="lbl" data-i18n="upload">上傳 JSON</span></button>
+        <button class="btn ghost" id="btnSample" type="button"><span class="ico" aria-hidden="true">📄</span><span class="lbl" data-i18n="sample">載入範例</span></button>
+        <button class="btn ghost" id="btnBlank" type="button"><span class="ico" aria-hidden="true">➕</span><span class="lbl" data-i18n="blank">新增空白</span></button>
+        <button class="btn primary" id="btnSave" type="button"><span class="ico" aria-hidden="true">💾</span><span class="lbl" data-i18n="save">儲存 JSON</span></button>
+        <button class="btn ghost" id="btnInstall" type="button" hidden><span class="ico" aria-hidden="true">⬇️</span><span class="lbl" data-i18n="install">安裝 App</span></button>
+        <button class="btn ghost only-compact" id="btnPreview" type="button"><span class="ico" aria-hidden="true">👁️</span><span class="lbl" data-i18n="preview">預覽</span></button>
+        <button class="btn icon" id="btnSettings" type="button" data-i18n-title="settings" title="顯示與操作設定" aria-haspopup="dialog"><span aria-hidden="true">⚙️</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- ===== 章節導覽 ===== -->
+      <nav class="sidenav" id="nav" aria-label="Sections">
+        <div class="progress" id="progress">
+          <div class="progress-top"><span data-i18n="progress">完成度</span><strong id="progressPct">0%</strong></div>
+          <div class="bar"><i id="progressBar"></i></div>
+        </div>
+        <ol class="nav-list" id="navList"></ol>
+      </nav>
+
+      <!-- ===== 編輯區 ===== -->
+      <main class="editor" id="editor" tabindex="-1"></main>
+
+      <!-- ===== 預覽區 ===== -->
+      <aside class="preview" id="preview" aria-label="Preview">
+        <div class="preview-head">
+          <div class="seg" role="tablist">
+            <button type="button" role="tab" class="on" data-ptab="summary" data-i18n="summary">設計摘要</button>
+            <button type="button" role="tab" data-ptab="json" data-i18n="json">JSON 原始碼</button>
+          </div>
+          <button class="btn icon only-compact" id="btnPreviewClose" type="button" aria-label="close">✕</button>
+        </div>
+        <div class="preview-body" id="pvSummary"></div>
+        <div class="preview-body" id="pvJson" hidden>
+          <p class="hint" data-i18n="rawHint">可直接修改原始 JSON。</p>
+          <textarea id="rawJson" class="code" spellcheck="false" aria-label="JSON"></textarea>
+          <div class="row-end">
+            <button class="btn ghost" id="btnCopyJson" type="button" data-i18n="copy">複製</button>
+            <button class="btn primary" id="btnApplyJson" type="button" data-i18n="apply">套用修改</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===== 手機底部操作列 ===== -->
+    <nav class="bottombar" aria-label="Quick actions">
+      <button type="button" data-act="upload"><span aria-hidden="true">📂</span><small data-i18n="upload">上傳 JSON</small></button>
+      <button type="button" data-act="save"><span aria-hidden="true">💾</span><small data-i18n="save">儲存 JSON</small></button>
+      <button type="button" data-act="preview"><span aria-hidden="true">👁️</span><small data-i18n="preview">預覽</small></button>
+      <button type="button" data-act="settings"><span aria-hidden="true">⚙️</span><small data-i18n="setShort">設定</small></button>
+    </nav>
+  </div>
+
+  <!-- ===== ⚙️ 顯示與操作設定 ===== -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="setTitle" data-i18n="set.title">⚙️ 顯示與操作設定</h2>
+      <button class="btn icon" id="btnSettingsClose" type="button" data-i18n-title="set.close" title="關閉">✕</button>
+    </div>
+    <div class="drawer-body" id="settingsBody"></div>
+    <p class="hint drawer-note" data-i18n="set.note"></p>
+  </aside>
+
+  <!-- 下拉選單浮層 / 通知 / 對話框 / 拖放 -->
+  <div class="pop" id="pop" role="listbox" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <dialog id="confirmDlg">
+    <form method="dialog">
+      <p id="confirmMsg"></p>
+      <div class="row-end">
+        <button class="btn ghost" value="cancel" data-i18n="cancel">取消</button>
+        <button class="btn primary" value="ok" data-i18n="ok">確定</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="dropzone" id="dropzone" hidden><div><span aria-hidden="true">📥</span><p data-i18n="dropHere">放開以載入 JSON 檔</p></div></div>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden>
+
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/schema.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>
